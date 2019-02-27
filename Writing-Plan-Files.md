@@ -7,17 +7,20 @@ not the tool you want to use.  Or, rather, not the _only_ tool you want to use.
 Example:
 
 ```ruby
-plot :calculate do
+plot :calculator do
 
   description 'Add numbers together'
   plan :add do |args|
     puts args.map(&:to_i).reduce(&:+)
   end
 
-  description 'Multiple numbers together'
+  description 'Multiply numbers together'
   plan :mutliply do |args|
     puts args.map(&:to_i).reduce(&:*)
   end
+
+  description 'Perform an arbitrary calculation'
+  plan :calculate, Calculator::Calculate
 end
 ```
 
