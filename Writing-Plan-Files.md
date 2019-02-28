@@ -41,7 +41,8 @@ can also have descriptions.
 
 Creates a Plan with the given name.
 
-If passed a class, that class must implement the [Plan interface](https://github.com/chall8908/cli-mastermind/blob/master/lib/cli/mastermind/plan.rb).  The easiest way to do this is to subclass `CLI::Mastermind::Plan`, but this isn't required.
+If passed a class, that class must implement the Plan interface.  The easiest way to do this is to include
+`CLI::Mastermind::Plan::Interface` in your class.
 
 If passed a block, that block is used to create an instance of `CLI::Masterplan::Plan` with the block as its action.
 
