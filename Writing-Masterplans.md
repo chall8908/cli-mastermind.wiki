@@ -11,7 +11,7 @@ has_plan_files  # Look for plan files in ./plans/
 configure :some_value, 'foo'
 configure(:lazy_load) { "some_value is #{some_value}"}
 
-alias 'short', 'some long command -- with arguments'
+define_alias 'short', 'some long command -- with arguments'
 
 see_also 'path/to/other/masterplan'
 ```
@@ -60,7 +60,7 @@ doesn't need to be recomputed.
 If both a block and a value are given, the block is ignored and only the value
 is stored.
 
-##### `alias alias_name, alias_command`
+##### `define_alias alias_name, alias_command`
 
 Defines an alias for a particular command.  `alias_command` can be either an array of plan names or a space separated string of command names.  Plan arguments can be included in an alias by placing a `--` between the last plan name and the first plan argument (as in the example above).
 
