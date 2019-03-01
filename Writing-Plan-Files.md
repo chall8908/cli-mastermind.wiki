@@ -21,7 +21,7 @@ plot :calculator do
 
   description 'Perform an arbitrary calculation'
   plan :calculate, Calculator::Calculate
-  alias :calc
+  set_alias :calc
 end
 ```
 
