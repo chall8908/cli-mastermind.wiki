@@ -29,9 +29,9 @@ In this case, `mastermind sub` would expand to `mastermind foobar sub`.
 As demonstrated earlier, aliases add arguments to the command line.  However, _how_ they add arguments may not be immediately obvious.  Take the following alias:
 
 ```ruby
-alias 'plus-2', 'calculator calculate -- + 2'
+alias 'plus-2', 'calculator calculate -- 2 +'
 ```
 
-If executed like `mastermind plus-2 -- 5` - as you can probably guess from how the alias is written - the resulting expansion would be as if `mastermind calculator calculate -- 5 + 2` had been invoked instead.
+If executed like `mastermind plus-2 -- 5` - as you can probably guess from how the alias is written - the resulting expansion would be as if `mastermind calculator calculate -- 2 + 5` had been invoked instead.
 
 <sup>1: The sequence of plan names needed to get to an executable plan.</sup>
