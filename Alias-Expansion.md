@@ -12,7 +12,7 @@ Aliases defined in masterplans are much more powerful than those from planfiles.
 Take the follow alias as an example:
 
 ```ruby
-alias '2-add-2', 'calculator add -- 2 2'
+define_alias '2-add-2', 'calculator add -- 2 2'
 ```
 
 When used on the command line (`masterplan 2-add-2`) it's expanded out as if the user had actually typed: `masterplan calculator add -- 2 2`.
@@ -20,8 +20,8 @@ When used on the command line (`masterplan 2-add-2`) it's expanded out as if the
 Aliases are expanded recursively.  So, aliases can be defined that reference other aliases:
 
 ```ruby
-alias 'foo', 'foobar'
-alias 'sub', 'foo sub'
+define_alias 'foo', 'foobar'
+define_alias 'sub', 'foo sub'
 ```
 
 In this case, `mastermind sub` would expand to `mastermind foobar sub`.
@@ -29,7 +29,7 @@ In this case, `mastermind sub` would expand to `mastermind foobar sub`.
 As demonstrated earlier, aliases add arguments to the command line.  However, _how_ they add arguments may not be immediately obvious.  Take the following alias:
 
 ```ruby
-alias 'plus-2', 'calculator calculate -- 2 +'
+define_alias 'plus-2', 'calculator calculate -- 2 +'
 ```
 
 If executed like `mastermind plus-2 -- 5` - as you can probably guess from how the alias is written - the resulting expansion would be as if `mastermind calculator calculate -- 2 + 5` had been invoked instead.
