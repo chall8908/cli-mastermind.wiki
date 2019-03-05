@@ -12,4 +12,4 @@ Getting Started:
 &nbsp;
 
 Advanced Use-cases:
-* Use Mastermind to build your own tool: [[Wrapping Mastermind|Wrapping-Mastermind]]
+* Package Mastermind in your own gem: [[Wrapping Mastermind|Wrapping-Mastermind]]
