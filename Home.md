@@ -1,8 +1,15 @@
 Welcome to the Mastermind wiki!
 
-If you're just starting to look at Mastermind, you should [[make sure your task is a good fit|When-to-Use-Mastermind]].
+Before you start: 
+* [[When to use Mastermind|When-to-Use-Mastermind]].
 
-If you know you want to use Mastermind, you should first [[get familiar with Masterplans|Writing-Masterplans]].
-Once you've done that, you should [[get familiar with Plan Files|Writing-Plan-Files]].
+&nbsp;
 
-Finally, if you want to package your tasks as their own executable, you can [[wrap Mastermind seamlessly|Wrapping-Mastermind]] in your own executable.
+Getting Started:
+* [[Configure Mastermind with a .masterplan!|Writing-Masterplans]]
+* [[Writing Plan Files|Writing-Plan-Files]]
+
+&nbsp;
+
+Advanced Use-cases:
+* Use Mastermind to build your own tool: [[Wrapping Mastermind|Wrapping-Mastermind]]
