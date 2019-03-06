@@ -20,28 +20,39 @@ see_also 'path/to/other/masterplan'
 
 ##### `project_root [directory]`
 
-Specifies the root of your project.  Must be specified to prevent Mastermind
-from scanning more of your filesystem than it needs to.  The easiest way to
-do this is to just specify it in a `.masterplan` file in the actual root of
-your project.
+Alias: `at_project_root`
 
-Aliased as `at_project_root`.  The argument defaults to the directory of the
-current `.masterplan`.
+Default `directory` is the directory of the `.masterplan` being processed.
+
+Specifies the root of your project.  Must be specified to prevent Mastermind
+from scanning more of your file system than it needs to.  The easiest way to
+do this is to just specify `at_project_root` in a `.masterplan` file in the 
+actual root of your project.
+
+----
 
 ##### `plan_files [directory]`
+
+Alias: `has_plan_files`
+
+`directory` defaults to a `plans` directory in the same directory as the current 
+`.masterplan`.
 
 Specifies that plan files exist in the given directory.  Mastermind will search
 this directory for any files that end in a supported extension and mark them
 for loading.  By default, Mastermind only supports files with a `.plan` extension.
 
-Aliased as `has_plan_files`. The argument defaults to a `plans` directory in
-the same directory as the current `.masterplan`.
+----
 
 ##### `plan_file filename[, filename[, ...]]`
 
 Instructs Mastermind to load the planfiles located at the given filenames.
 
+----
+
 ##### `configure attribute [value] [&block]`
+
+Alias: `set`
 
 Used to set arbitrary configuration options.  When a configuration option is
 set in multiple `.masterplan` files, the "closest" one to your invocation wins.
@@ -60,11 +71,15 @@ doesn't need to be recomputed.
 If both a block and a value are given, the block is ignored and only the value
 is stored.
 
+----
+
 ##### `define_alias alias_name, alias_command`
 
 Defines an alias for a particular command.  `alias_command` can be either an array of plan names or a space separated string of command names.  Plan arguments can be included in an alias by placing a `--` between the last plan name and the first plan argument (as in the example above).
 
 For more information, see [[Alias Expansion|Alias-Expansion]].
+
+----
 
 ##### `see_also filename`
 
