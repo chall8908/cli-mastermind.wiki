@@ -8,8 +8,13 @@ Example:
 at_project_root # Specifies that this is the root of your project
 has_plan_files  # Look for plan files in ./plans/
 
+# These are functionally equivalent
+configure some_value: 'foo'
 configure :some_value, 'foo'
-configure(:lazy_load) { "some_value is #{some_value}"}
+
+# These are also functionally equivalent
+configure(:lazy_load) { "some_value is #{some_value}" }
+configure lazy_load: proc { "some value is #{some_value}" }
 
 define_alias 'short', 'some long command -- with arguments'
 
@@ -22,8 +27,6 @@ see_also 'path/to/other/masterplan'
 
 Alias: `at_project_root`
 
-Default `directory` is the directory of the `.masterplan` being processed.
-
 Specifies the root of your project.  Must be specified to prevent Mastermind
 from scanning more of your file system than it needs to.  The easiest way to
 do this is to just specify `at_project_root` in a `.masterplan` file in the 
@@ -34,9 +37,6 @@ actual root of your project.
 ##### `plan_files [directory]`
 
 Alias: `has_plan_files`
-
-`directory` defaults to a `plans` directory in the same directory as the current 
-`.masterplan`.
 
 Specifies that plan files exist in the given directory.  Mastermind will search
 this directory for any files that end in a supported extension and mark them
@@ -53,6 +53,11 @@ Instructs Mastermind to load the planfiles located at the given filenames.
 ##### `configure attribute [value] [&block]`
 
 Alias: `set`
+
+This command has two forms that are otherwise identical:
+
+* `configure attribute, value # attribute and value as separate arguments`
+* `configure attribute: value # attribute and value as key: value of a hash`
 
 Used to set arbitrary configuration options.  When a configuration option is
 set in multiple `.masterplan` files, the "closest" one to your invocation wins.
