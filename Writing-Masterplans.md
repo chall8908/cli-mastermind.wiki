@@ -5,8 +5,9 @@ a minimum.
 Example:
 
 ```ruby
-at_project_root # Specifies that this is the root of your project
-has_plan_files  # Look for plan files in ./plans/
+at_project_root   # Specifies that this is the root of your project
+has_plan_files    # Look for plan files in ./plans/
+skip_confirmation # Don't confirm before plan execution.  Identical to -A
 
 # These are functionally equivalent
 configure some_value: 'foo'
@@ -91,3 +92,9 @@ For more information, see [[Alias Expansion|Alias-Expansion]].
 Instructs Mastermind to also load the configuration specified in `filename`.
 This file does _not_ have to be named `.masterplan` but _does_ have to conform
 to the syntax outlined here.
+
+----
+
+##### `skip_confirmation`
+
+Instructs Mastermind not to ask before executing plans.  This setting is identical to passing the -A (--no-ask) flag suppresses confirmation regardless of command line flags.  This is intended to be used by users and should not be used in project Masterplans.
