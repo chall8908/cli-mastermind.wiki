@@ -101,8 +101,6 @@ configure(:gemspec) { Gem::Specification.load('cli-mastermind.gemspec') }
 
 ##### `project_root [directory]`
 
-Alias: `at_project_root`
-
 Specifies the root of your project.  Must be specified to prevent Mastermind
 from scanning more of your file system than it needs to.  The easiest way to
 do this is to just specify `at_project_root` in a `.masterplan` file in the 
@@ -110,13 +108,27 @@ actual root of your project.
 
 ----
 
-##### `plan_files [directory]`
+##### `at_project_root`
 
-Alias: `has_plan_files`
+Syntactic sugar for specifying that the current `.masterplan` is in the root of your repository.
+
+It's equivalent to `project_root __dir__`.
+
+----
+
+##### `plan_files [directory]`
 
 Specifies that plan files exist in the given directory.  Mastermind will search
 this directory for any files that end in a supported extension and mark them
 for loading.  By default, Mastermind only supports files with a `.plan` extension.
+
+----
+
+##### `has_plan_files`
+
+Syntactic sugar for specifying that plans can be found in a `plans/` directory in this directory.
+
+It's equivalent to `plan_files File.join(__dir__, 'plans')`.
 
 ----
 
