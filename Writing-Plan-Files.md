@@ -33,10 +33,14 @@ Creates a Plan that contains children with the given `name`.  This is similar
 to the `namespace` command in a Rakefile.  The Plans created inside the block
 are added as children of this Plan.
 
+----
+
 ##### `description text`
 
 Provides a description for the next Plan created.  Plans created with `plot`
 can also have descriptions.
+
+----
 
 ##### `plan name, [class] [&block]`
 
@@ -49,7 +53,9 @@ If passed a block, that block is used to create an instance of `CLI::Masterplan:
 
 In either case, when called, any plan arguments are passed to the action as an array with _no_ processing done.  You can process these arguments however you like from there.
 
-##### `alias alias_name`
+----
+
+##### `set_alias alias_name`
 
 Creates an alias for the most recently defined plan.  **IMPORTANT:** Planfile aliases are defined _after_ user aliases and _cannot_ override them.  Alias expansion _only_ occurs during argument processing and cannot be used when programmaticly executing a plan.
 
