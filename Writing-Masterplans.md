@@ -1,6 +1,5 @@
-`.masterplan` files use a minimal DSL to configure Mastermind and load planfiles.
-Some of these commands have sensible defaults designed to keep configuration to
-a minimum.
+`.masterplan` files use a minimal DSL to configure Mastermind and load plan files.
+For a fully annotated `.masterplan` see [Mastermind's own configuration](https://github.com/chall8908/cli-mastermind/blob/master/.masterplan). 
 
 Short example:
 
