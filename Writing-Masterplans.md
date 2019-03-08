@@ -29,6 +29,7 @@ at_project_root
 # Alternatively, if the plans directory you're planning to load is in this directory
 # (e.g. it's at ./plans/), you can use this bit of syntactic sugar.  It's equivalent
 # to the example given above.
+
 has_plan_files
 
 # Specify that a plan file exists in the given location.
@@ -63,6 +64,7 @@ has_plan_files
 
 # This particular configuration option is used by the gem plans.  It contains the
 # gemspec.  See plans/gem.plan to see how it is used.
+
 configure(:gemspec) { Gem::Specification.load('cli-mastermind.gemspec') }
 
 ## Loading other Masterplans ##
