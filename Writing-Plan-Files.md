@@ -2,7 +2,7 @@ By default, planfiles use a very simple DSL that will feel familiar to anyone
 that's ever used Rake.  The biggest difference between Rake (and similar tools)
 and Mastermind is that Mastermind has no support for dependent tasks or parallel
 tasks.  If your workflow requires either of those things, Mastermind is probably
-not the tool you want to use.  Or, rather, not the _only_ tool you want to use.
+not the tool you want to use.  Or, rather, not the _only_ tool you want to use. 
 
 Example:
 
@@ -29,6 +29,8 @@ end
 
 ##### `plot name &block`
 
+Alias: `namespace`
+
 Creates a Plan that contains children with the given `name`.  This is similar
 to the `namespace` command in a Rakefile.  The Plans created inside the block
 are added as children of this Plan.
@@ -37,12 +39,16 @@ are added as children of this Plan.
 
 ##### `description text`
 
+Alias: `desc`￼
+
 Provides a description for the next Plan created.  Plans created with `plot`
 can also have descriptions.
 
 ----
 
 ##### `plan name, [class] [&block]`
+
+Alias `task`
 
 Creates a Plan with the given name.
 
@@ -64,3 +70,11 @@ This is provided as a convenience for use-cases when a particular alias is alrea
 For most other cases, it's recommended that you _not_ define aliases for you plans and allow users to define aliases as they see fit.
 
 For more information, see [[Alias Expansion|Alias-Expansion]]
+
+----
+
+##### `configuration`
+
+Alias: `config`
+
+Access the main configuration object.  Since configuration loading happens prior to plan file loading, you can access the configuration object inside your plan files.  This can be useful for dynamically building plans.
