@@ -53,9 +53,9 @@ Alias `task`
 Creates a Plan with the given name.
 
 If passed a class, that class must implement the Plan interface.  The easiest way to do this is to include
-`CLI::Mastermind::Plan::Interface` in your class.
+`CLI::Mastermind::Plan` in your class.
 
-If passed a block, that block is used to create an instance of `CLI::Masterplan::Plan` with the block as its action.
+If passed a block, that block is used to create an instance of `CLI::Masterplan::ExecutablePlan` with the block as its action.
 
 In either case, when called, any plan arguments are passed to the action as an array with _no_ processing done.  You can process these arguments however you like from there.
 
