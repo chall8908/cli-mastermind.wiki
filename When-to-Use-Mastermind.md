@@ -12,4 +12,4 @@ Some examples of tasks that might be good candidates for using Mastermind:
 
 These points are extremely salient when Rails is involved.  Most Rails-based tasks involve loading the Rails environment and Rails already has great Rake tasks built out for doing this.  In those cases, it's probably better to follow convention, and make your task using Rake.
 
-If you really like the UI provided by Mastermind, be sure to give the [cli-ui project](https://github.com/Shopify/cli-ui) a look.  You can either use it directly or, if you're already planning on integrating Mastermind, you can include `CLI::Mastermind::Plan` for a nice DSL to use on top of cli-ui.
+If you really like the UI provided by Mastermind, be sure to give the [cli-ui project](https://github.com/Shopify/cli-ui) a look.  You can either use it directly or, if you're already planning on integrating Mastermind, you can include `CLI::Mastermind::Interface` for a nice DSL to use on top of cli-ui.
