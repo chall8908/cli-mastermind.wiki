@@ -15,16 +15,25 @@ Take the follow alias as an example:
 define_alias '2-add-2', 'calculator add -- 2 2'
 ```
 
-When used on the command line (`masterplan 2-add-2`) it's expanded out as if the user had actually typed: `masterplan calculator add -- 2 2`.
+When used on the command line (`mastermind 2-add-2`) it's expanded out as if the user had actually typed: `mastermind calculator add -- 2 2`.
 
 Aliases are expanded recursively.  So, aliases can be defined that reference other aliases:
 
 ```ruby
 define_alias 'foo', 'foobar'
-define_alias 'sub', 'foo sub'
+define_alias 'bar', 'foo sub'
 ```
 
-In this case, `mastermind sub` would expand to `mastermind foobar sub`.
+In this case, `mastermind bar` would expand to `mastermind foobar sub`.
+
+Care should be taken here as circular references or self-references be avoided.  For example, the following aliases would expand forever and fail:
+
+```ruby
+define_alias 'foo', 'foo bar' # self-referential
+
+define_alias 'bar', 'baz'
+define_alias 'baz', 'bar' # circular-reference
+```
 
 As demonstrated earlier, aliases add arguments to the command line.  However, _how_ they add arguments may not be immediately obvious.  Take the following alias:
 
